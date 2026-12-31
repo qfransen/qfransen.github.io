@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qfransen.github.io/cookbook/recipe.schema.json",
+  "title": "Recipe",
+  "description": "A single recipe that will go in the cookbook",
+  "type": "object",
+  "$defs": {
+    "timeValue": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "recipeId": {
+      "description": "Unique identifier for a recipe",
+      "type": "integer"
+    },
+    "recipeTitle": {
+      "description": "Main title for the recipe",
+      "type": "string"
+    },
+    "recipeDescription": {
+      "description": "The written description/subtitle for the recipe",
+      "type": "string"
+    },
+    "contributor": {
+      "description": "Person who contributed the recipe to be added to the catalog",
+      "type": "string"
+    },
+    "originalLocation": {
+      "description": "Where the recipe originally came from (ex: cookbook, online recipe, made it myself, ...)",
+      "type": "string"
+    },
+    "originalLink": {
+      "description": "URL to the origin of the recipe (if it's an online recipe)",
+      "type": "string"
+    },
+    "tags": {
+      "description": "searchable tags that this recipe is associated with",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "servings": {
+      "description": "Number of servings/portions this recipe makes"
+    },
+    "time": {
+      "description": "Amount of time it takes to make the recipe",
+      "type": "object",
+      "properties": {
+        "totalTime": {
+          "description": "Total time it takes to make the recipe (in minutes)",
+          "$ref": "#/$defs/timeValue"
+        },
+        "prepTime": {
+          "description": "preparation time for the recipe (in minutes)",
+          "$ref": "#/$defs/timeValue"
+        },
+        "cookTime": {
+          "description": "cook time for the recipe (in minutes)",
+          "$ref": "#/$defs/timeValue"
+        }
+      },
+      "required": ["totalTime"]
+    },
+    "ingredients": {
+      "description": "List of ingredients for the recipe",
+      "type": "array",
+      "items": {
+        "description": "single ingredient",
+        "type": "string"
+      }
+    },
+    "instructions": {
+      "description": "Unnumbered ordered list of steps for making the recipe",
+      "type": "array",
+      "items": {
+        "description": "single step in the recipe",
+        "type": "string"
+      }
+    },
+    "image": {
+      "description": "Image of what the recipe makes - paths to the image",
+      "type": "object",
+      "properties": {
+        "full": {
+          "type": "string",
+          "format": "uri-reference"
+        },
+        "thumbnail": {
+          "type": "string",
+          "format": "uri-reference"
+        },
+        "alt": {
+          "description": "text description of the image",
+          "type": "string"
+        }
+      }
+    }
+  },
+  "required": [
+    "recipeId",
+    "recipeTitle",
+    "servings",
+    "time",
+    "ingredients",
+    "instructions"
+  ]
+}

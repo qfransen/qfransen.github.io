@@ -4,6 +4,7 @@
   "title": "Recipe",
   "description": "A single recipe that will go in the cookbook",
   "type": "object",
+  "additionalProperties": false,
   "$defs": {
     "timeValue": {
       "oneOf": [
@@ -13,6 +14,7 @@
         },
         {
           "type": "object",
+          "additionalProperties": false,
           "properties": {
             "min": {
               "type": "integer",
@@ -22,12 +24,18 @@
               "type": "integer",
               "minimum": 0
             }
-          }
+          },
+          "required": ["min", "max"]
         }
       ]
     }
   },
   "properties": {
+    "$schema": {
+      "description": "Path or URL to the JSON schema for editor validation",
+      "type": "string",
+      "format": "uri-reference"
+    },
     "recipeId": {
       "description": "Unique identifier for a recipe",
       "type": "integer"
@@ -61,11 +69,22 @@
       "uniqueItems": true
     },
     "servings": {
-      "description": "Number of servings/portions this recipe makes"
+      "description": "Number of servings/portions this recipe makes",
+      "oneOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "string",
+          "minLength": 1
+        }
+      ]
     },
     "time": {
       "description": "Amount of time it takes to make the recipe",
       "type": "object",
+      "additionalProperties": false,
       "properties": {
         "totalTime": {
           "description": "Total time it takes to make the recipe (in minutes)",
@@ -85,22 +104,27 @@
     "ingredients": {
       "description": "List of ingredients for the recipe",
       "type": "array",
+      "minItems": 1,
       "items": {
         "description": "single ingredient",
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       }
     },
     "instructions": {
       "description": "Unnumbered ordered list of steps for making the recipe",
       "type": "array",
+      "minItems": 1,
       "items": {
         "description": "single step in the recipe",
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       }
     },
     "image": {
       "description": "Image of what the recipe makes - paths to the image",
       "type": "object",
+      "additionalProperties": false,
       "properties": {
         "full": {
           "type": "string",
